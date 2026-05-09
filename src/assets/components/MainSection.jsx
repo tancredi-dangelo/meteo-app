@@ -28,12 +28,12 @@ const styles = {
   },
 
   btn: {
-    height: "40px",
-    width: "60%",
+    minHeight: "40px",
     backgroundColor: "rgba(255,255,255,0.2)",
     border: "none",
     borderRadius: "10px",
-    marginTop: "30px",
+    boxSizing: "border-box",
+    marginTop: "40px",
   },
 };
 
@@ -60,15 +60,17 @@ const MainSection = ({ location, weather, getWeather }) => {
           <div style={styles.div}>
             {weather && (
               <>
-                <div className="w-100 d-flex align-items-center justify-content-center">
+                <div
+                  className={`w-100 d-flex ${isMobile ? "flex-column" : ""} align-items-center justify-content-center`}
+                >
+                  <h3 style={{ fontSize: isMobile ? "30px" : "50px" }}>
+                    {weather.name}, {weather.sys.country}
+                  </h3>
                   <img
                     style={styles.image}
                     alt={weather.weather[0].description}
                     src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
                   />
-                  <h3 style={{ fontSize: isMobile ? "30px" : "50px" }}>
-                    {weather.name}, {weather.sys.country}
-                  </h3>
                 </div>
                 <div className="d-flex flex-column align-items-center justify-content-evenly flex-wrap">
                   <p style={styles.temperature}>{weather.main.temp}°C</p>
@@ -76,19 +78,17 @@ const MainSection = ({ location, weather, getWeather }) => {
                     {weather.weather[0].description}
                   </p>
                 </div>
-                <div className="d-flex align-items-center justify-content-evenly">
-                  <button
-                    className="detail-btn"
-                    style={{ ...styles.btn, padding: isMobile ? "10px" : "0" }}
-                    onClick={() =>
-                      navigate(
-                        `/detail/${encodeURIComponent(weather.name)}/${weather.sys.country}`,
-                      )
-                    }
-                  >
-                    See more details
-                  </button>
-                </div>
+                <button
+                  className="detail-btn mx-auto px-3"
+                  style={{ ...styles.btn }}
+                  onClick={() =>
+                    navigate(
+                      `/detail/${encodeURIComponent(weather.name)}/${weather.sys.country}`,
+                    )
+                  }
+                >
+                  See more details
+                </button>
               </>
             )}
           </div>

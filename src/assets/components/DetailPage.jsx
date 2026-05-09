@@ -7,7 +7,7 @@ const API_KEY = "dd451ef66ea75fe482ae913f15e642c1";
 
 const styles = {
   div: {
-    padding: "1.5rem",
+    padding: "1.6rem",
     marginBottom: "1.2rem",
     borderRadius: "20px",
 
@@ -106,7 +106,7 @@ const DetailPage = () => {
       {weather && weather.main && (
         <Container className="my-5">
           <Row className="mx-auto justify-content-center">
-            <Col xs={10} md={6}>
+            <Col xs={12} md={6}>
               <div style={styles.div}>
                 <div className="d-flex flex-column align-items-center justify-content-evenly mb-2">
                   <img
@@ -207,6 +207,7 @@ const DetailPage = () => {
           </Row>
           <div className="mx-auto d-flex justify-content-center">
             <button
+              className="detail-btn"
               style={{ ...styles.btn, padding: isMobile ? "10px" : "0" }}
               onClick={() => navigate("/")}
             >

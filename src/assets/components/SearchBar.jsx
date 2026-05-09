@@ -79,6 +79,7 @@ const SearchBar = ({
             {suggestions.map((s, index) => (
               <Col xs="auto" key={index}>
                 <div
+                  className="suggestion"
                   style={styles.suggestion}
                   onClick={() => {
                     setLocation({ city: s.name, country: s.country });
