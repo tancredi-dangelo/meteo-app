@@ -22,6 +22,7 @@ const styles = {
 
   h3: {
     verticalAlign: "center",
+    fontSize: "60px",
   },
 
   temperature: {
@@ -37,7 +38,7 @@ const styles = {
   },
 
   image: {
-    width: "20%",
+    width: "25%",
   },
 
   btn: {
@@ -74,7 +75,9 @@ const MainSection = ({ location, weather, getWeather }) => {
                     style={styles.image}
                     src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
                   />
-                  <h3 style={styles.h3}>{weather.name}</h3>
+                  <h3 style={styles.h3}>
+                    {weather.name}, {weather.sys.country}
+                  </h3>
                 </div>
                 <div className="d-flex flex-column align-items-center justify-content-evenly flex-wrap">
                   <p style={styles.temperature}> {weather.main.temp}°C</p>
@@ -89,7 +92,7 @@ const MainSection = ({ location, weather, getWeather }) => {
                     style={styles.btn}
                     onClick={() => {
                       navigate(
-                        `/detail/${weather.name}-${weather.sys.country}`,
+                        `/detail/${encodeURIComponent(weather.name)}/${weather.sys.country}`,
                       );
                     }}
                   >

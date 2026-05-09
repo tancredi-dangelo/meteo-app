@@ -63,10 +63,7 @@ function App() {
             </>
           }
         />
-        <Route
-          path="/detail/:city-:country"
-          element={<DetailPage location={location} getWeather={getWeather} />}
-        />
+        <Route path="/detail/:city/:country" element={<DetailPage />} />
       </Routes>
     </BrowserRouter>
   );
